@@ -21,7 +21,7 @@ const platforms = {
 		]
 	},
 	"OSX": {
-		"suffixes": ["_osx.universal.zip", "_macos.universal.zip", "_osx64.zip", "_osx.64.zip"],
+		"suffixes": ["_osx.universal.zip", "_macos.universal.zip", "_osx64.zip", "_osx.64.zip", "_macos.x86_64.zip"],
 		"extraction-command" : [
 			"unzip",
 			[
