@@ -31,6 +31,17 @@ const platforms = {
 			],
 		]
 	},
+	"OSX-arm64": {
+		"suffixes": ["_osx.universal.zip", "_macos.universal.zip", "_osx64.zip", "_osx.64.zip", "_macos.arm64.zip"],
+		"extraction-command" : [
+			"unzip",
+			[
+				"{zip_path}",
+				"-d",
+				"{dest_folder}"
+			],
+		]
+	},
 	"Windows": {
 		"suffixes": ["_win64.exe.zip", "_win64.zip"],
 		"extraction-command" : [
@@ -131,10 +142,9 @@ func _ready():
 	if OS.has_feature("Windows"):
 		current_platform = "Windows"
 	elif OS.has_feature("OSX"):
-		current_platform = "OSX"
+		current_platform = "OSX-arm64" if OS.has_feature("arm64") else "OSX"
 	elif OS.has_feature("X11"):
 		current_platform = "X11"
-		
 	
 	# RESTORE UI FLAGS
 	var config = Globals.read_config()
